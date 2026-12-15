@@ -1,5 +1,6 @@
 const Student = require("../models/student");
 const cloudinary = require("../config/cloudinary");
+const { sendRegistrationConfirmation } = require("../services/emailService");
 
 const uploadToCloudinary = (buffer, folder = "students") => {
   return new Promise((resolve, reject) => {
@@ -87,6 +88,12 @@ exports.registerStudent = async (req, res) => {
       photoUrl: uploadResult.secure_url,
       photoPublicId: uploadResult.public_id,
     });
+
+    try {
+      await sendRegistrationConfirmation(student);
+    } catch (emailError) {
+      console.error("Failed to send confirmation email:", emailError);
+    }
 
     return res.status(201).json({
       success: true,

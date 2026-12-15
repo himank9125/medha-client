@@ -71,6 +71,11 @@ const studentSchema = new mongoose.Schema(
       required: [true, "WhatsApp Number is required"],
       trim: true,
     },
+    email: {
+      type: String,
+      lowercase: true,
+      trim: true,
+    },
     photoUrl: {
       type: String,
       required: [true, "Student photo is required"],
