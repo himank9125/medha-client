@@ -6,7 +6,14 @@ const {
   getStudents,
 } = require("../controllers/studentController");
 
-router.post("/register", upload.single("photo"), registerStudent);
+router.post(
+  "/register",
+  upload.fields([
+    { name: "photo", maxCount: 1 },
+    { name: "paymentScreenshot", maxCount: 1 },
+  ]),
+  registerStudent
+);
 router.get("/", getStudents);
 
 module.exports = router;

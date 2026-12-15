@@ -83,6 +83,18 @@ const studentSchema = new mongoose.Schema(
     photoPublicId: {
       type: String,
     },
+    transactionNumber: {
+      type: String,
+      required: [true, "Transaction/UTR number is required"],
+      trim: true,
+    },
+    paymentScreenshotUrl: {
+      type: String,
+      required: [true, "Payment screenshot is required"],
+    },
+    paymentScreenshotPublicId: {
+      type: String,
+    },
   },
   { timestamps: true },
 );

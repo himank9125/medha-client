@@ -34,6 +34,7 @@ exports.registerStudent = async (req, res) => {
       mobileNumber,
       whatsappNumber,
       emailId,
+      transactionNumber,
     } = req.body;
 
     const requiredFields = {
@@ -50,6 +51,7 @@ exports.registerStudent = async (req, res) => {
       mobileNumber,
       whatsappNumber,
       emailId,
+      transactionNumber,
     };
 
     const missingFields = Object.entries(requiredFields)
@@ -63,13 +65,25 @@ exports.registerStudent = async (req, res) => {
       });
     }
 
-    if (!req.file) {
+    const photoFile = req.files?.photo?.[0];
+    const paymentScreenshotFile = req.files?.paymentScreenshot?.[0];
+
+    if (!photoFile) {
       return res
         .status(400)
         .json({ success: false, message: "Student photo is required" });
     }
 
-    const uploadResult = await uploadToCloudinary(req.file.buffer, "students");
+    if (!paymentScreenshotFile) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Payment screenshot is required" });
+    }
+
+    const [photoUploadResult, paymentUploadResult] = await Promise.all([
+      uploadToCloudinary(photoFile.buffer, "students"),
+      uploadToCloudinary(paymentScreenshotFile.buffer, "payments"),
+    ]);
 
     const student = await Student.create({
       candidateName,
@@ -85,8 +99,11 @@ exports.registerStudent = async (req, res) => {
       mobileNumber,
       whatsappNumber,
       emailId,
-      photoUrl: uploadResult.secure_url,
-      photoPublicId: uploadResult.public_id,
+      transactionNumber,
+      photoUrl: photoUploadResult.secure_url,
+      photoPublicId: photoUploadResult.public_id,
+      paymentScreenshotUrl: paymentUploadResult.secure_url,
+      paymentScreenshotPublicId: paymentUploadResult.public_id,
     });
 
     try {
