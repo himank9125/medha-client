@@ -19,12 +19,47 @@ const uploadToCloudinary = (buffer, folder = "students") => {
 
 exports.registerStudent = async (req, res) => {
   try {
-    const { name, email, phone, course } = req.body;
+    const {
+      candidateName,
+      fatherName,
+      motherName,
+      gender,
+      facultyStream,
+      studentClass,
+      medium,
+      academicSession,
+      schoolName,
+      address,
+      mobileNumber,
+      whatsappNumber,
+      emailId,
+    } = req.body;
 
-    if (!name || !email) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Name and email are required" });
+    const requiredFields = {
+      candidateName,
+      fatherName,
+      motherName,
+      gender,
+      facultyStream,
+      studentClass,
+      medium,
+      academicSession,
+      schoolName,
+      address,
+      mobileNumber,
+      whatsappNumber,
+      emailId,
+    };
+
+    const missingFields = Object.entries(requiredFields)
+      .filter(([, value]) => !value || String(value).trim() === "")
+      .map(([key]) => key);
+
+    if (missingFields.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `Missing required fields: ${missingFields.join(", ")}`,
+      });
     }
 
     if (!req.file) {
@@ -33,26 +68,22 @@ exports.registerStudent = async (req, res) => {
         .json({ success: false, message: "Student photo is required" });
     }
 
-    // Check if student with this email already exists
-    const existingStudent = await Student.findOne({ email });
-    if (existingStudent) {
-      return res
-        .status(409)
-        .json({
-          success: false,
-          message: "Student with this email already exists",
-        });
-    }
-
-    // Upload image to Cloudinary using stream from memory buffer
     const uploadResult = await uploadToCloudinary(req.file.buffer, "students");
 
-    // Create student record in MongoDB
     const student = await Student.create({
-      name,
-      email,
-      phone,
-      course,
+      candidateName,
+      fatherName,
+      motherName,
+      gender,
+      facultyStream,
+      studentClass,
+      medium,
+      academicSession,
+      schoolName,
+      address,
+      mobileNumber,
+      whatsappNumber,
+      emailId,
       photoUrl: uploadResult.secure_url,
       photoPublicId: uploadResult.public_id,
     });

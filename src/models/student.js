@@ -2,24 +2,73 @@ const mongoose = require("mongoose");
 
 const studentSchema = new mongoose.Schema(
   {
-    name: {
+    candidateName: {
       type: String,
-      required: [true, "Name is required"],
+      required: [true, "Candidate's Name is required"],
       trim: true,
     },
-    email: {
+    fatherName: {
       type: String,
-      required: [true, "Email is required"],
-      unique: true,
-      lowercase: true,
+      required: [true, "Father's Name is required"],
       trim: true,
     },
-    phone: {
+    motherName: {
       type: String,
+      required: [true, "Mother's Name is required"],
       trim: true,
     },
-    course: {
+    emailId: {
       type: String,
+      required: [true, "Email Id is required"],
+      trim: true,
+    },
+    gender: {
+      type: String,
+      required: [true, "Gender is required"],
+      trim: true,
+    },
+    facultyStream: {
+      type: String,
+      required: [true, "Faculty / Stream is required"],
+      enum: ["Arts", "Science", "Commerce"],
+      trim: true,
+    },
+    studentClass: {
+      type: String,
+      required: [true, "Class is required"],
+      default: "12th",
+      trim: true,
+    },
+    medium: {
+      type: String,
+      required: [true, "Medium is required"],
+      enum: ["Hindi", "English"],
+      trim: true,
+    },
+    academicSession: {
+      type: String,
+      required: [true, "Academic Session is required"],
+      default: "2026-2027",
+      trim: true,
+    },
+    schoolName: {
+      type: String,
+      required: [true, "Name of School of Study is required"],
+      trim: true,
+    },
+    address: {
+      type: String,
+      required: [true, "Address is required"],
+      trim: true,
+    },
+    mobileNumber: {
+      type: String,
+      required: [true, "Mobile Number is required"],
+      trim: true,
+    },
+    whatsappNumber: {
+      type: String,
+      required: [true, "WhatsApp Number is required"],
       trim: true,
     },
     photoUrl: {
