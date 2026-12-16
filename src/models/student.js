@@ -17,6 +17,11 @@ const studentSchema = new mongoose.Schema(
       required: [true, "Mother's Name is required"],
       trim: true,
     },
+    studentDob: {
+      type: String,
+      required: [true, "Student's Date of Birth is required"],
+      trim: true,
+    },
     emailId: {
       type: String,
       required: [true, "Email Id is required"],
@@ -31,6 +36,11 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: [true, "Faculty / Stream is required"],
       enum: ["Arts", "Science", "Commerce"],
+      trim: true,
+    },
+    facultySubjects: {
+      type: [String],
+      required: [true, "Faculty / Stream is required"],
       trim: true,
     },
     studentClass: {
