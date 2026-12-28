@@ -4,6 +4,7 @@ const upload = require("../middlewares/upload");
 const {
   registerStudent,
   getStudents,
+  updateStudentStatus,
 } = require("../controllers/studentController");
 
 router.post(
@@ -15,5 +16,6 @@ router.post(
   registerStudent
 );
 router.get("/", getStudents);
+router.patch("/:id/status", updateStudentStatus);
 
 module.exports = router;

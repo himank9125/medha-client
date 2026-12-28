@@ -142,3 +142,54 @@ exports.getStudents = async (req, res) => {
     return res.status(500).json({ success: false, message: error.message });
   }
 };
+
+exports.updateStudentStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status, statusRemark } = req.body;
+
+    if (!["approved", "rejected"].includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Status must be either 'approved' or 'rejected'",
+      });
+    }
+
+    const student = await Student.findById(id);
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found",
+      });
+    }
+
+    if (status === "approved") {
+      const duplicate = await Student.findOne({
+        _id: { $ne: student._id },
+        transactionNumber: student.transactionNumber,
+        status: "approved",
+      });
+
+      if (duplicate) {
+        return res.status(409).json({
+          success: false,
+          message: `Duplicate transactionNumber '${student.transactionNumber}': already approved for another student`,
+        });
+      }
+    }
+
+    student.status = status;
+    if (statusRemark !== undefined) {
+      student.statusRemark = String(statusRemark).trim();
+    }
+    await student.save();
+
+    return res.status(200).json({
+      success: true,
+      message: `Student status updated to ${status}`,
+      data: student,
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
