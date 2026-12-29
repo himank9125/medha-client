@@ -5,6 +5,7 @@ const {
   registerStudent,
   getStudents,
   updateStudentStatus,
+  getStudentByDetails,
 } = require("../controllers/studentController");
 
 router.post(
@@ -16,6 +17,7 @@ router.post(
   registerStudent
 );
 router.get("/", getStudents);
+router.post("/search", getStudentByDetails);
 router.patch("/:id/status", updateStudentStatus);
 
 module.exports = router;

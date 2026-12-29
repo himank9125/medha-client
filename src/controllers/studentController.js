@@ -193,3 +193,48 @@ exports.updateStudentStatus = async (req, res) => {
     return res.status(500).json({ success: false, message: error.message });
   }
 };
+
+exports.getStudentByDetails = async (req, res) => {
+  try {
+    const { studentDob, mobileNumber, transactionNumber } = req.body;
+
+    const missingFields = [];
+    if (!studentDob || String(studentDob).trim() === "") {
+      missingFields.push("studentDob");
+    }
+    if (!mobileNumber || String(mobileNumber).trim() === "") {
+      missingFields.push("mobileNumber");
+    }
+    if (!transactionNumber || String(transactionNumber).trim() === "") {
+      missingFields.push("transactionNumber");
+    }
+
+    if (missingFields.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `Missing required fields: ${missingFields.join(", ")}`,
+      });
+    }
+
+    const student = await Student.findOne({
+      studentDob: String(studentDob).trim(),
+      mobileNumber: String(mobileNumber).trim(),
+      transactionNumber: String(transactionNumber).trim(),
+      status: "approved",
+    });
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found with the provided details",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: student,
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
