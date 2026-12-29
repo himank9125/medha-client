@@ -115,6 +115,12 @@ const studentSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    rollNumber: {
+      type: Number,
+      default: null,
+      unique: true,
+      sparse: true,
+    },
   },
   { timestamps: true },
 );

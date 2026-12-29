@@ -176,6 +176,14 @@ exports.updateStudentStatus = async (req, res) => {
           message: `Duplicate transactionNumber '${student.transactionNumber}': already approved for another student`,
         });
       }
+
+      if (!student.rollNumber) {
+        const lastStudent = await Student.findOne({ rollNumber: { $ne: null } })
+          .sort({ rollNumber: -1 })
+          .select("rollNumber");
+
+        student.rollNumber = lastStudent ? lastStudent.rollNumber + 1 : 2026001;
+      }
     }
 
     student.status = status;
